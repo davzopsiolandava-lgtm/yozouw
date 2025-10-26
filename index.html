@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN AKUN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Consolas', monospace;
+            background: url('') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .fog {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.9) 100%);
+            filter: blur(50px);
+            animation: fogMove 60s linear infinite;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        @keyframes fogMove {
+            from {
+                transform: translate(-25%, -25%) scale(1.2);
+            }
+
+            to {
+                transform: translate(25%, 25%) scale(1.2);
+            }
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+            margin-bottom: 20px;
+            width: 300px;
+            z-index: 2;
+            position: relative;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .input-box {
+            margin-bottom: 10px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #666;
+            border-radius: 4px;
+            box-sizing: border-box;
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+
+        .input-box input:focus {
+            border-color: rgb(155, 50, 255);
+        }
+
+        button {
+            background-color: rgb(155, 50, 255);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background-color: rgb(130, 30, 230);
+            transform: scale(1.03);
+        }
+
+        button:active {
+            background-color: #000;
+            color: #fff;
+            transform: scale(0.97);
+        }
+
+        #attackMenu {
+            display: none;
+            margin-top: 20px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        #attackMessage {
+            margin-top: 10px;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.8em;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .whatsapp-button {
+            background-color: rgb(155, 50, 255);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .whatsapp-button:hover {
+            background-color: rgb(130, 30, 230);
+        }
+
+        .whatsapp-button:active {
+            background-color: #000;
+            color: #fff;
+            transform: scale(0.97);
+        }
+
+        .main-title {
+            font-size: 2.8em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #b54bff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px #b54bff, 0 0 40px #6a00ff;
+            opacity: 0;
+            animation: appearShadow 2s ease-out forwards;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes appearShadow {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+                filter: blur(4px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Efek api ungu */
+        .purple-flame {
+            position: relative;
+            width: 160px;
+            height: 60px;
+            margin: 0 auto;
+            overflow: visible;
+            animation: flicker 2s infinite;
+        }
+
+        .purple-flame::before,
+        .purple-flame::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 50px;
+            height: 80px;
+            background: radial-gradient(ellipse at bottom, rgba(200, 0, 255, 0.8), transparent 70%);
+            transform: translateX(-50%) rotate(0deg);
+            animation: flameWave 1.5s infinite ease-in-out alternate;
+            border-radius: 50%;
+        }
+
+        .purple-flame::after {
+            animation-delay: 0.7s;
+            opacity: 0.6;
+            filter: blur(8px);
+        }
+
+        @keyframes flicker {
+            0%,
+            100% {
+                opacity: 0.9;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes flameWave {
+            0% {
+                transform: translateX(-50%) rotate(-3deg) scaleY(1);
+            }
+
+            100% {
+                transform: translateX(-50%) rotate(3deg) scaleY(1.1);
+            }
+        }
+
+        /* Percikan efek */
+        .spark {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, rgba(150, 0, 255, 1) 0%, rgba(0, 255, 255, 0.5) 80%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkFly 0.8s ease-out forwards;
+            box-shadow: 0 0 10px #a0f, 0 0 20px cyan;
+        }
+
+        @keyframes sparkFly {
+            0% {
+                opacity: 1;
+                transform: scale(1) translate(0, 0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(2) translate(50px, -80px);
+            }
+        }
+
+        #music {
+            display: none;
+        }
+
+        #error-message {
+            color: red;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Animasi transisi */
+        .fade-in {
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Style untuk menu titik tiga (hidden awalnya) */
+        .options-menu {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 3;
+            display: none;
+        }
+
+        .options-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.5em;
+        }
+
+        /* Style untuk daftar opsi */
+        .options-list {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 10px;
+            width: 150px;
+            list-style: none;
+            margin: 0;
+            display: none;
+        }
+
+        .options-list.show {
+            display: block;
+        }
+
+        .options-list li {
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .options-list li:hover {
+            background-color: rgba(130, 30, 230, 0.7);
+            color: white;
+        }
+
+        .options-list li i {
+            margin-right: 8px;
+        }
+
+        /* Style untuk tampilan profil (hidden awalnya) */
+        #profile-info {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 20px;
+            color: white;
+            z-index: 4;
+            text-align: center;
+        }
+
+        #profile-info h2 {
+            margin-bottom: 10px;
+            color: #b54bff;
+        }
+
+        /* Style untuk submenu bahasa */
+        .language-submenu {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .language-submenu.show {
+            display: block;
+        }
+
+        .language-submenu li {
+            padding: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .language-submenu li:hover {
+            background-color: rgba(130, 30, 230, 0.7);
+            color: white;
+        }
+
+        /* Style untuk submenu tema */
+        .theme-submenu {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .theme-submenu.show {
+            display: block;
+        }
+
+        .theme-submenu li {
+            padding: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .theme-submenu li:hover {
+            background-color: rgba(130, 30, 230, 0.7);
+            color: white;
+        }
+
+        /* Style untuk modal tambah akun */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 5;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            /* Tambahkan properti untuk memusatkan tombol */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-content input {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+            background-color: #444;
+            color: white;
+        }
+
+        .modal-content button {
+            background-color: rgb(155, 50, 255);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: auto;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .modal-content button:hover {
+            background-color: rgb(130, 30, 230);
+        }
+
+        /* Style untuk modal verifikasi tambah akun */
+        #verifyAccountModal .modal-content {
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="fog"></div>
+    <!-- Menu titik tiga (hidden awalnya) -->
+    <div class="options-menu">
+        <button class="options-menu-btn" onclick="toggleOptions()">
+            <i class="fas fa-ellipsis-v"></i>
+        </button>
+        <ul class="options-list">
+            <li onclick="goToProfile()"><i class="fas fa-user"></i> <span data-lang="profile">Profil</span></li>
+            <li onclick="toggleLanguageSubmenu()"><i class="fas fa-language"></i> <span
+                    data-lang="language">Bahasa</span>
+                <ul class="language-submenu">
+                    <li onclick="changeLanguage('en')">English</li>
+                    <li onclick="changeLanguage('id')">Indonesia</li>
+                </ul>
+            </li>
+            <li onclick="toggleThemeSubmenu()"><i class="fas fa-palette"></i> <span data-lang="theme">Tema</span>
+                <ul class="theme-submenu">
+                    <li onclick="changeTheme('red')">Merah</li>
+                    <li onclick="changeTheme('purple')">Ungu</li>
+                    <li onclick="openImagePicker()">Custom</li>
+                </ul>
+            </li>
+            <li onclick="goToMusic()"><i class="fas fa-music"></i> <span data-lang="music">Play Music</span></li>
+            <li onclick="openAddAccountModal()"><i class="fas fa-user-plus"></i> <span
+                    data-lang="addAccount">Tambah Akun</span></li>
+            <li onclick="getHelp()"><i class="fas fa-question-circle"></i> <span data-lang="help">Bantuan</span></li>
+        </ul>
+    </div>
+    <!-- Modal verifikasi tambah akun -->
+    <div id="verifyAccountModal" class="modal">
+        <div class="modal-content">
+            <h2>Verifikasi Akun</h2>
+            <input type="text" id="verifyUsername" placeholder="Username">
+            <input type="password" id="verifyPassword" placeholder="Password">
+            <button onclick="verifyAccount()">Verifikasi</button>
+            <p id="verify-error" style="color: red;"></p>
+        </div>
+    </div>
+    <!-- Modal tambah akun -->
+    <div id="addAccountModal" class="modal">
+        <div class="modal-content">
+            <h2>Buat Akun Baru</h2>
+            <input type="text" id="newUsername" placeholder="Username">
+            <input type="password" id="newPassword" placeholder="Password">
+            <button onclick="createAccount()">Buat Akun</button>
+            <p id="account-error" style="color: red;"></p>
+        </div>
+    </div>
+    <!-- Input untuk memilih gambar custom -->
+    <input type="file" id="image-picker" accept="image/*" style="display: none;" onchange="loadCustomImage(this)">
+    <!-- Tampilan info profil (hidden awalnya) -->
+    <div id="profile-info">
+        <h2 data-lang="profile">Profil</h2>
+        <p><span data-lang="name">Nama</span>: Davz</p>
+        <p><span data-lang="status">Status</span>: Premium</p>
+        <button onclick="closeProfile()" data-lang="close">Tutup</button>
+    </div>
+    <h1 class="main-title" data-lang="loginAccount">YOZOUW GEN2</h1>
+    <div class="purple-flame"></div>
+    <div class="container">
+        <div class="login-box">
+            <h2 style="text-align:center;" data-lang="accountLogin">LOGIN AKUN</h2>
+            <div class="input-box">
+                <label for="username" data-lang="username">Username:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="input-box">
+                <label for="password" data-lang="password">Password:</label>
+                <input type="password" id="password" required>
+            </div>
+            <p id="error-message"></p>
+            <button onclick="login()" data-lang="login">Login</button>
+            <button onclick="logout()" style="display:none;" id="logoutButton" data-lang="logout">Logout</button>
+            <div id="attackMenu">
+                <div class="input-box">
+                    <label for="targetNumber" data-lang="enterTargetNumber">Masukan nomor target!!:</label>
+                    <input type="text" id="targetNumber" value="+62">
+                </div>
+                <button onclick="triggerEffect(); crashWhatsapp()">CRASH WHATSAPP</button>
+                <button onclick="triggerEffect(); blankPhone()">BLANK-PHONE</button>
+                <button onclick="triggerEffect(); buldozer5GB()">BULDOZER-5GB</button>
+                <button onclick="triggerEffect(); blackScreen()">BLACK-SCREEN</button>
+                <p id="attackMessage"></p>
+            </div>
+        </div>
+    </div>
+    <audio id="music" loop>
+        <source src="davzskyzo.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="evilLaugh">
+        <source src="evil_laugh.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="zapSound">
+        <source src="zap.mp3" type="audio/mpeg">
+    </audio>
+    <footer>
+        <a href="" class="whatsapp-button">Contact WhatsApp</a>
+        <p>©Copyright Davz-Smart</p>
+    </footer>
+    <script>
+        // Daftar akun yang sudah ada
+        let accounts = [{
+            username: "davznewera",
+            password: "davz1231"
+        }]; // Tambahkan akun default di sini
+        // Fungsi enkripsi sederhana
+        function encrypt(text, shift) {
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                if (char.match(/[a-z]/i)) {
+                    const code = text.charCodeAt(i);
+                    let shiftedCode = code >= 65 && code <= 90 ? ((code - 65 + shift) % 26 + 65) : ((code - 97 + shift) % 26 + 97);
+                    char = String.fromCharCode(shiftedCode);
+                }
+                result += char;
+            }
+            return result;
+        }
+        // Fungsi login
+        function login() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var errorMessage = document.getElementById("error-message");
+            if (!username || !password) {
+                errorMessage.innerText = "Username dan password harus diisi.";
+                return;
+            }
+
+            let loggedIn = false;
+            for (let i = 0; i < accounts.length; i++) {
+                if (username === accounts[i].username && password === accounts[i].password) {
+                    loggedIn = true;
+                    break;
+                }
+            }
+
+            if (loggedIn) {
+                errorMessage.innerText = "";
+                document.querySelector('.options-menu').style.display = 'block';
+                const attackMenu = document.getElementById("attackMenu");
+                attackMenu.classList.add("fade-in");
+                attackMenu.style.display = "block";
+                document.getElementById("logoutButton").style.display = "block";
+                document.querySelector(".login-box > button").style.display = "none";
+                document.getElementById("music").play().catch(() => {
+                    console.log("Autoplay dicegah browser, klik layar sekali untuk mulai musik.");
+                });
+                document.body.style.background = "linear-gradient(to right, #6a00ff, #b54bff)";
+            } else {
+                errorMessage.innerText = "Login gagal! Periksa username dan password Anda.";
+            }
+        }
+        // Fungsi logout
+        function logout() {
+            // Sembunyikan fitur profil saat logout
+            document.querySelector('.options-menu').style.display = 'none';
+            // Animasi fade-out untuk attackMenu
+            const attackMenu = document.getElementById("attackMenu");
+            attackMenu.classList.remove("fade-in");
+            attackMenu.classList.add("fade-out");
+            setTimeout(() => {
+                attackMenu.style.display = "none";
+                attackMenu.classList.remove("fade-out");
+            }, 500);
+            document.getElementById("logoutButton").style.display = "none"; // Sembunyikan tombol logout
+            document.querySelector(".login-box > button").style.display = "block"; // Tampilkan tombol login kembali
+            document.getElementById("error-message").innerText = ""; // Clear error message
+            document.getElementById("username").value = ""; // Clear username
+            document.getElementById("password").value = ""; // Clear password
+            // Kembalikan warna latar belakang ke semula
+            document.body.style.background = "";
+        }
+        function triggerEffect(event) {
+            playEvilLaugh();
+            playZap();
+            document.body.classList.add("flash", "lightning", "shake");
+            setTimeout(() => {
+                document.body.classList.remove("flash", "lightning", "shake");
+            }, 800);
+            createSparks(event);
+        }
+        function playEvilLaugh() {
+            var laugh = document.getElementById("evilLaugh");
+            laugh.currentTime = 0;
+            laugh.play();
+        }
+        function playZap() {
+            var zap = document.getElementById("zapSound");
+            zap.currentTime = 0;
+            zap.play();
+        }
+        function createSparks(event) {
+            const btn = event?.target || document.body;
+            for (let i = 0; i < 6; i++) {
+                const spark = document.createElement("div");
+                spark.className = "spark";
+                btn.appendChild(spark);
+                spark.style.left = `${Math.random() * btn.offsetWidth}px`;
+                spark.style.top = `${Math.random() * btn.offsetHeight}px`;
+                setTimeout(() => spark.remove(), 800);
+            }
+        }
+        function showMessage(text) {
+            const m = document.getElementById("attackMessage");
+            m.innerText = text + "\nJangan di spam ya broku!!!";
+        }
+        function crashWhatsapp() {
+            var t = document.getElementById("targetNumber").value;
+            showMessage("Mengirim bug ke " + t + ".....");
+            setTimeout(() => showMessage("Bug berhasil terkirim ke " + t), 3000);
+        }
+        function blankPhone() {
+            var t = document.getElementById("targetNumber").value;
+            showMessage("Mengirim blank phone ke " + t + ".....");
+            setTimeout(() => showMessage("Blank phone berhasil terkirim ke " + t), 3000);
+        }
+        function buldozer5GB() {
+            var t = document.getElementById("targetNumber").value;
+            showMessage("Mengirim buldozer 5GB ke " + t + ".....");
+            setTimeout(() => showMessage("Buldozer 5GB berhasil terkirim ke " + t), 3000);
+        }
+        function blackScreen() {
+            var t = document.getElementById("targetNumber").value;
+            showMessage("Mengirim black screen ke " + t + ".....");
+            setTimeout(() => showMessage("Black screen berhasil terkirim ke " + t), 3000);
+        }
+        // Fungsi untuk menampilkan/menyembunyikan daftar opsi
+        function toggleOptions() {
+            const optionsList = document.querySelector('.options-list');
+            optionsList.classList.toggle('show');
+        }
+        // Fungsi untuk menampilkan/menyembunyikan submenu bahasa
+        function toggleLanguageSubmenu() {
+            const submenu = document.querySelector('.language-submenu');
+            submenu.classList.toggle('show');
+            toggleOptions(); // Close the main options menu
+        }
+        // Fungsi untuk menampilkan/menyembunyikan submenu tema
+        function toggleThemeSubmenu() {
+            const submenu = document.querySelector('.theme-submenu');
+            submenu.classList.toggle('show');
+            toggleOptions(); // Close the main options menu
+        }
+        // Fungsi untuk setiap opsi menu
+        function goToProfile() {
+            const profileInfo = document.getElementById('profile-info');
+            profileInfo.style.display = 'block';
+            toggleOptions(); // Sembunyikan daftar opsi setelah dipilih
+        }
+        function changeLanguage(lang) {
+            const translations = {
+                en: {
+                    profile: "Profile",
+                    language: "Language",
+                    theme: "Theme",
+                    help: "Help",
+                    music: "Play Music",
+                    addAccount: "Add Account",
+                    name: "Name",
+                    status: "Status",
+                    close: "Close",
+                    loginAccount: "YOZOUW GEN2",
+                    accountLogin: "LOGIN ACCOUNT",
+                    username: "Username:",
+                    password: "Password:",
+                    login: "Login",
+                    logout: "Logout",
+                    enterTargetNumber: "Enter target number!!:"
+                },
+                id: {
+                    profile: "Profil",
+                    language: "Bahasa",
+                    theme: "Tema",
+                    help: "Bantuan",
+                    music: "Putar Musik",
+                    addAccount: "Tambah Akun",
+                    name: "Nama",
+                    status: "Status",
+                    close: "Tutup",
+                    loginAccount: "YOZOUW GEN2",
+                    accountLogin: "LOGIN AKUN",
+                    username: "Username:",
+                    password: "Kata Sandi:",
+                    login: "Masuk",
+                    logout: "Keluar",
+                    enterTargetNumber: "Masukkan nomor target!!:"
+                }
+            };
+            // Set the document's language
+            document.documentElement.lang = lang;
+            // Get all elements with the data-lang attribute
+            const translatableElements = document.querySelectorAll('[data-lang]');
+            // Translate each element
+            translatableElements.forEach(element => {
+                const key = element.dataset.lang;
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            toggleLanguageSubmenu(); // Hide the language submenu after selection
+        }
+        // Fungsi untuk mengubah tema
+        function changeTheme(theme) {
+            if (theme === 'red') {
+                document.body.style.background = 'red';
+            } else if (theme === 'purple') {
+                document.body.style.background = ''; // Kembali ke tema ungu default
+                document.body.style.background = "url('') no-repeat center center fixed";
+                document.body.style.backgroundSize = "cover";
+            }
+            toggleThemeSubmenu(); // Hide the theme submenu after selection
+        }
+        // Fungsi untuk membuka image picker
+        function openImagePicker() {
+            document.getElementById('image-picker').click();
+            toggleThemeSubmenu(); // Hide the theme submenu after selection
+        }
+        // Fungsi untuk memuat gambar custom
+        function loadCustomImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.body.style.background = 'url(' + e.target.result + ') no-repeat center center fixed';
+                    document.body.style.backgroundSize = 'cover';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        // Fungsi untuk pergi ke web musik
+        function goToMusic() {
+            // Ganti dengan URL layanan musik yang Anda inginkan
+            window.open('https://music.youtube.com/', '_blank');
+            toggleOptions(); // Sembunyikan daftar opsi setelah dipilih
+        }
+        // Fungsi untuk membuka modal tambah akun
+        function openAddAccountModal() {
+            document.getElementById('addAccountModal').style.display = 'block';
+            toggleOptions(); // Sembunyikan daftar opsi setelah dipilih
+        }
+        // Fungsi untuk membuat akun baru
+        function createAccount() {
+            var newUsername = document.getElementById('newUsername').value;
+            var newPassword = document.getElementById('newPassword').value;
+            var accountError = document.getElementById('account-error');
+
+            // Validasi sederhana
+            if (!newUsername || !newPassword) {
+                accountError.textContent = "Username dan password harus diisi.";
+                return;
+            }
+
+            // Check if username exists
+            let usernameExists = false;
+            for (let i = 0; i < accounts.length; i++) {
+                if (accounts[i].username === newUsername) {
+                    usernameExists = true;
+                    break;
+                }
+            }
+
+            if (usernameExists) {
+                accountError.textContent = "Username sudah digunakan. Pilih username lain.";
+                return;
+            }
+
+            // Tambahkan akun baru ke daftar akun
+            accounts.push({
+                username: newUsername,
+                password: newPassword
+            });
+
+            // Tampilkan pesan sukses
+            accountError.textContent = "Akun berhasil dibuat!";
+            accountError.style.color = "green";
+
+            // Reset input
+            document.getElementById('newUsername').value = "";
+            document.getElementById('newPassword').value = "";
+
+            // Sembunyikan modal setelah beberapa saat
+            setTimeout(() => {
+                document.getElementById('addAccountModal').style.display = 'none';
+                accountError.textContent = "";
+                accountError.style.color = "red";
+            }, 2000);
+        }
+        function getHelp() {
+            alert("Mendapatkan bantuan...");
+            toggleOptions();
+        }
+        // Fungsi untuk menutup tampilan profil
+        function closeProfile() {
+            const profileInfo = document.getElementById('profile-info');
+            profileInfo.style.display = 'none';
+        }
+        // Fungsi untuk menutup modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
